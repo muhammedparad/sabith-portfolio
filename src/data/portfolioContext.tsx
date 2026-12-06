@@ -60,6 +60,25 @@ function sanitizeStickers(
   });
 }
 
+function sanitizeCategories(
+  incoming?: PortfolioConfig['categories']
+): PortfolioConfig['categories'] {
+  if (!Array.isArray(incoming)) return defaultConfig.categories;
+  return incoming.map((cat) => {
+    const defaultCat = defaultConfig.categories.find((d) => d.id === cat.id);
+    const works = Array.isArray(cat.works)
+      ? cat.works.map((w) => {
+          const defaultWork = defaultCat?.works.find((dw) => dw.id === w.id);
+          return {
+            ...w,
+            type: w.type ?? defaultWork?.type,
+          };
+        })
+      : (defaultCat?.works ?? []);
+    return { ...cat, works };
+  });
+}
+
 function mergeWithDefaults(
   parsed: Partial<PortfolioConfig> | null | undefined
 ): PortfolioConfig {
@@ -73,9 +92,7 @@ function mergeWithDefaults(
     experiences: Array.isArray(parsed.experiences)
       ? parsed.experiences
       : defaultConfig.experiences,
-    categories: Array.isArray(parsed.categories)
-      ? parsed.categories
-      : defaultConfig.categories,
+    categories: sanitizeCategories(parsed.categories),
     contact: {
       ...defaultConfig.contact,
       ...parsed.contact,
