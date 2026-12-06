@@ -1,0 +1,19 @@
+:root {
+  /* Core Palette — Cobalt + Acid Lime + Deep Espresso */
+  --color-crimson: #1b3b8b;
+  --color-crimson-dark: #10255c;
+  --color-orange: #d9f24d;
+  --color-cream: #f5f0e6;
+  --color-forest: #181311;
+  --color-sticker-shadow: rgba(12, 20, 48, 0.55);
+  --color-footer-divider: rgba(27, 59, 139, 0.35);
+
+  /* Typography */
+  --font-display: 'League Gothic', 'Arial Narrow', sans-serif;
+  --font-ui: 'Inter Tight', Inter, system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+
+  /* Easing */
+  --ease-editorial: cubic-bezier(0.215, 0.61, 0.355, 1);
+  --ease-switch: cubic-bezier(0.77, 0, 0.18, 1);
+}

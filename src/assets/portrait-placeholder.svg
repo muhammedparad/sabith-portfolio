@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1122 1402" fill="none">
+  <!-- Stylized wide-angle editorial cutout placeholder (aspect ratio 1122:1402 = 0.8003) -->
+  <!-- Legs / Shoes -->
+  <ellipse cx="495" cy="1340" rx="52" ry="34" fill="#F4E8D6" stroke="#2B1410" stroke-width="10"/>
+  <ellipse cx="627" cy="1340" rx="52" ry="34" fill="#F4E8D6" stroke="#2B1410" stroke-width="10"/>
+  <!-- Trousers -->
+  <path d="M405 1030 C415 1170 445 1290 465 1328 L552 1328 L561 1190 L570 1328 L657 1328 C677 1290 707 1170 717 1030 Z" fill="#1A2B1D" stroke="#2B1410" stroke-width="10" stroke-linejoin="round"/>
+  <!-- Torso / Tee -->
+  <path d="M352 720 C352 680 430 635 561 635 C692 635 770 680 770 720 L725 1045 C630 1070 492 1070 397 1045 Z" fill="#F4E8D6" stroke="#2B1410" stroke-width="10" stroke-linejoin="round"/>
+  <!-- Left Arm -->
+  <path d="M750 715 C845 755 865 865 735 940" stroke="#E8B89A" stroke-width="76" stroke-linecap="round"/>
+  <path d="M750 715 C845 755 865 865 735 940" stroke="#2B1410" stroke-width="10" stroke-linecap="round" fill="none"/>
+  <!-- Neck -->
+  <rect x="505" y="545" width="112" height="125" rx="45" fill="#E8B89A" stroke="#2B1410" stroke-width="10"/>
+  <!-- Head (fisheye perspective) -->
+  <ellipse cx="561" cy="395" rx="205" ry="235" fill="#E8B89A" stroke="#2B1410" stroke-width="10"/>
+  <!-- Hair -->
+  <path d="M350 375 C330 220 425 115 561 115 C697 115 792 220 772 375 C750 285 680 230 561 230 C442 230 372 285 350 375 Z" fill="#231715" stroke="#2B1410" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M395 210 C445 160 515 145 561 155 C615 145 685 165 725 215" stroke="#3D2925" stroke-width="16" stroke-linecap="round"/>
+  <!-- Tinted Acid-Lime Sunglasses -->
+  <path d="M380 355 C380 325 460 322 528 345 L542 365 C546 410 515 445 456 445 C395 445 380 400 380 355 Z" fill="#D9F24D" fill-opacity="0.9" stroke="#10255C" stroke-width="12"/>
+  <path d="M742 355 C742 325 662 322 594 345 L580 365 C576 410 607 445 666 445 C727 445 742 400 742 355 Z" fill="#D9F24D" fill-opacity="0.9" stroke="#10255C" stroke-width="12"/>
+  <path d="M528 355 C548 346 574 346 594 355" stroke="#10255C" stroke-width="12" stroke-linecap="round"/>
+  <!-- Eyes behind glasses -->
+  <circle cx="465" cy="382" r="14" fill="#2B1410"/>
+  <circle cx="657" cy="382" r="14" fill="#2B1410"/>
+  <!-- Smile -->
+  <path d="M500 505 C535 535 587 535 622 505" stroke="#10255C" stroke-width="12" stroke-linecap="round"/>
+  <!-- Right Arm & Coffee Mug (foreground fisheye) -->
+  <path d="M375 735 C270 765 255 885 355 920" stroke="#E8B89A" stroke-width="82" stroke-linecap="round"/>
+  <ellipse cx="475" cy="910" rx="125" ry="135" fill="#F5F0E6" stroke="#2B1410" stroke-width="12"/>
+  <ellipse cx="475" cy="835" rx="102" ry="52" fill="#231715" stroke="#2B1410" stroke-width="8"/>
+  <path d="M352 870 C305 870 295 955 355 965" stroke="#F5F0E6" stroke-width="26" stroke-linecap="round" fill="none"/>
+  <path d="M415 920 C445 960 515 960 545 920" stroke="#1B3B8B" stroke-width="28" stroke-linecap="round"/>
+</svg>

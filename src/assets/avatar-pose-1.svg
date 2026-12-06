@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 201" fill="none">
+  <!-- Footer Avatar Pose 1: Peace Sign (aspect-ratio ~1.094) -->
+  <circle cx="110" cy="100" r="82" fill="#F4E8D6" stroke="#2B1410" stroke-width="7"/>
+  <!-- Hair -->
+  <path d="M36 92 C32 42 68 18 110 18 C152 18 188 42 184 92 C170 62 142 48 110 48 C78 48 50 62 36 92 Z" fill="#231715" stroke="#2B1410" stroke-width="6"/>
+  <!-- Face -->
+  <ellipse cx="110" cy="106" rx="58" ry="62" fill="#E8B89A" stroke="#2B1410" stroke-width="6"/>
+  <!-- Sunglasses -->
+  <rect x="60" y="82" width="44" height="28" rx="10" fill="#D9F24D" stroke="#10255C" stroke-width="5"/>
+  <rect x="116" y="82" width="44" height="28" rx="10" fill="#D9F24D" stroke="#10255C" stroke-width="5"/>
+  <line x1="104" y1="94" x2="116" y2="94" stroke="#10255C" stroke-width="5"/>
+  <!-- Smile -->
+  <path d="M92 132 C104 144 118 144 130 132" stroke="#10255C" stroke-width="5" stroke-linecap="round"/>
+  <!-- Peace Hand -->
+  <g transform="translate(26, 98) rotate(-14)">
+    <rect x="12" y="28" width="34" height="36" rx="14" fill="#E8B89A" stroke="#2B1410" stroke-width="5"/>
+    <rect x="12" y="0" width="14" height="36" rx="7" fill="#E8B89A" stroke="#2B1410" stroke-width="5"/>
+    <rect x="30" y="2" width="14" height="34" rx="7" fill="#E8B89A" stroke="#2B1410" stroke-width="5"/>
+  </g>
+</svg>

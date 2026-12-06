@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <!-- Smiley Sticker with cream outline -->
+  <circle cx="60" cy="60" r="50" fill="#F5F0E6"/>
+  <circle cx="60" cy="60" r="44" fill="#D9F24D" stroke="#2B1410" stroke-width="5"/>
+  <ellipse cx="45" cy="48" rx="5" ry="9" fill="#2B1410"/>
+  <ellipse cx="75" cy="48" rx="5" ry="9" fill="#2B1410"/>
+  <path d="M38 66 C46 84 74 84 82 66" stroke="#2B1410" stroke-width="6" stroke-linecap="round"/>
+</svg>

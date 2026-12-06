@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <!-- Typography & Color Swatch Graphic Design Sticker -->
+  <rect x="16" y="14" width="88" height="92" rx="14" fill="#F5F0E6" stroke="#2B1410" stroke-width="5"/>
+  <rect x="24" y="22" width="72" height="50" rx="8" fill="#1B3B8B" stroke="#2B1410" stroke-width="4"/>
+  <text x="60" y="61" text-anchor="middle" fill="#D9F24D" font-family="Georgia, serif" font-weight="700" font-size="38">Aa</text>
+  <!-- CMYK / Swatch Dots -->
+  <circle cx="34" cy="89" r="7" fill="#00AEEF" stroke="#2B1410" stroke-width="2.5"/>
+  <circle cx="51" cy="89" r="7" fill="#EC008C" stroke="#2B1410" stroke-width="2.5"/>
+  <circle cx="68" cy="89" r="7" fill="#D9F24D" stroke="#2B1410" stroke-width="2.5"/>
+  <circle cx="85" cy="89" r="7" fill="#2B1410"/>
+</svg>
