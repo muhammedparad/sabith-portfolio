@@ -87,7 +87,11 @@ export function PortfolioSection({ onOpenCategory }: PortfolioSectionProps) {
       onKeyDown={handleKeyDown}
     >
       <div className="mdl-work-left mdl-reveal-item" style={{ '--reveal-delay': '0ms' } as React.CSSProperties}>
-        <h2 className="mdl-wc-heading">
+        <h2
+          className={`mdl-wc-heading ${
+            activeCategory.name.length >= 8 ? 'is-long' : ''
+          }`}
+        >
           <a
             href={`/work/${activeCategory.id}`}
             className="mdl-wc-title"

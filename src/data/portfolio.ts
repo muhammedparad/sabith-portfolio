@@ -9,6 +9,7 @@ import sticker5 from '../assets/sticker-5.svg';
 export interface WorkPiece {
   id: string;
   title: string;
+  type?: string;
   client: string;
   year: string;
   description: string;
@@ -209,6 +210,7 @@ export const portfolioConfig: PortfolioConfig = {
         {
           id: 'poster-solaris',
           title: 'Solaris Sound Fest',
+          type: 'Creative',
           client: 'Solaris Arts',
           year: '2026',
           description:
@@ -221,6 +223,7 @@ export const portfolioConfig: PortfolioConfig = {
         {
           id: 'poster-monolith',
           title: 'Brutalist Forms',
+          type: 'Exhibition',
           client: 'Kochi Architecture Week',
           year: '2025',
           description:
@@ -233,6 +236,7 @@ export const portfolioConfig: PortfolioConfig = {
         {
           id: 'poster-nocturne',
           title: 'Nocturne Jazz Night',
+          type: 'Event',
           client: 'Blue Note Collective',
           year: '2025',
           description:
@@ -245,6 +249,7 @@ export const portfolioConfig: PortfolioConfig = {
         {
           id: 'poster-kinetic',
           title: 'Type in Motion 04',
+          type: 'Creative',
           client: 'Self-Initiated',
           year: '2024',
           description:

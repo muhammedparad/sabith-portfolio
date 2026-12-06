@@ -434,6 +434,7 @@ body {
   overflow: hidden;
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 32px;
   padding: 0 0 0 48px;
 }
 
@@ -444,17 +445,23 @@ body {
   justify-content: center;
   z-index: 2;
   min-width: 0;
+  padding-right: 12px;
 }
 
 .mdl-wc-heading {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: calc(1.7 * clamp(130px, 12.5vw, 250px));
+  font-size: clamp(110px, 15.5vw, 250px);
   line-height: 0.84;
   letter-spacing: -0.01em;
   text-transform: uppercase;
   color: var(--color-orange);
+  max-width: 100%;
+}
+
+.mdl-wc-heading.is-long {
+  font-size: clamp(88px, 11.2vw, 184px);
 }
 
 .mdl-wc-title {
@@ -1175,6 +1182,161 @@ body {
   border-radius: 999px;
   border: 1px solid rgba(245, 240, 230, 0.22);
   color: var(--color-cream);
+}
+
+.mdl-work-card-tag.is-type {
+  border-color: var(--color-orange);
+  color: var(--color-orange);
+}
+
+.mdl-work-card-trigger {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+}
+
+.mdl-filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.mdl-filter-pill {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 240, 230, 0.24);
+  background: transparent;
+  color: var(--color-cream);
+  cursor: pointer;
+  transition: all 0.22s var(--ease-editorial);
+}
+
+.mdl-filter-pill.is-active {
+  background: var(--color-orange);
+  border-color: var(--color-orange);
+  color: var(--color-crimson);
+}
+
+.mdl-lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 140;
+  background: rgba(14, 11, 10, 0.88);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  overflow-y: auto;
+  animation: mdl-gallery-fade 0.22s var(--ease-editorial) both;
+}
+
+.mdl-lightbox-dialog {
+  width: 100%;
+  max-width: 860px;
+  background: var(--color-forest);
+  color: var(--color-cream);
+  border: 1.5px solid rgba(245, 240, 230, 0.18);
+  border-radius: 22px;
+  padding: 24px 28px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.mdl-lightbox-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.mdl-lightbox-close {
+  width: 44px;
+  height: 44px;
+  font-size: 16px;
+}
+
+.mdl-lightbox-visual {
+  width: 100%;
+  max-height: 62vh;
+  aspect-ratio: 4 / 3;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+}
+
+.mdl-lightbox-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.mdl-lightbox-artwork {
+  width: 100%;
+  height: 100%;
+  padding: 28px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.mdl-lightbox-artwork-block {
+  border-radius: 16px;
+  padding: 36px 28px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(44px, 5vw, 76px);
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+.mdl-lightbox-info {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mdl-lightbox-title {
+  font-family: var(--font-ui);
+  font-size: clamp(22px, 2.5vw, 28px);
+  font-weight: 600;
+  color: var(--color-cream);
+}
+
+.mdl-lightbox-desc {
+  font-family: var(--font-ui);
+  font-size: 15px;
+  line-height: 1.55;
+  color: rgba(245, 240, 230, 0.8);
+}
+
+.mdl-lightbox-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+.mdl-lightbox-nav {
+  display: flex;
+  gap: 8px;
 }
 
 @media (max-width: 809.98px) {

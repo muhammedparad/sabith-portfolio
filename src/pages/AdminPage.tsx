@@ -275,6 +275,7 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
     const work: WorkPiece = {
       id: `work-${Date.now()}`,
       title: 'New Work Piece',
+      type: 'Creative',
       client: 'Client Name',
       year: String(new Date().getFullYear()),
       description: 'Short description of the design work.',
@@ -1063,7 +1064,7 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
                         </div>
                       </div>
 
-                      <div className="mdl-admin-grid-3">
+                      <div className="mdl-admin-grid-2">
                         <label className="mdl-admin-field">
                           <span>Title</span>
                           <input
@@ -1072,6 +1073,20 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
                             onChange={(e) =>
                               handleUpdateWork(activeCat.id, work.id, {
                                 title: e.target.value,
+                              })
+                            }
+                          />
+                        </label>
+
+                        <label className="mdl-admin-field">
+                          <span>Type / Subcategory (e.g. Creative, Event)</span>
+                          <input
+                            type="text"
+                            placeholder="Creative"
+                            value={work.type ?? ''}
+                            onChange={(e) =>
+                              handleUpdateWork(activeCat.id, work.id, {
+                                type: e.target.value,
                               })
                             }
                           />
