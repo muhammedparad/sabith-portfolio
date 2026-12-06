@@ -26,6 +26,40 @@ interface PortfolioContextValue {
   importConfigJson: (raw: string) => { ok: boolean; error?: string };
 }
 
+function isStaleBundledPath(url?: string): boolean {
+  if (!url) return true;
+  return url.startsWith('/src/assets/') || url.startsWith('/assets/');
+}
+
+function sanitizeProfile(
+  incoming?: Partial<PortfolioConfig['profile']>
+): PortfolioConfig['profile'] {
+  const merged = { ...defaultConfig.profile, ...incoming };
+  if (isStaleBundledPath(merged.portraitUrl)) {
+    merged.portraitUrl = defaultConfig.profile.portraitUrl;
+  }
+  if (isStaleBundledPath(merged.avatarPose1Url)) {
+    merged.avatarPose1Url = defaultConfig.profile.avatarPose1Url;
+  }
+  if (isStaleBundledPath(merged.avatarPose2Url)) {
+    merged.avatarPose2Url = defaultConfig.profile.avatarPose2Url;
+  }
+  return merged;
+}
+
+function sanitizeStickers(
+  incoming?: PortfolioConfig['stickers']
+): PortfolioConfig['stickers'] {
+  if (!Array.isArray(incoming)) return defaultConfig.stickers;
+  return incoming.map((s, idx) => {
+    if (!isStaleBundledPath(s.src)) return s;
+    const fallback =
+      defaultConfig.stickers.find((d) => d.id === s.id) ??
+      defaultConfig.stickers[idx];
+    return fallback ? { ...s, src: fallback.src } : s;
+  });
+}
+
 function mergeWithDefaults(
   parsed: Partial<PortfolioConfig> | null | undefined
 ): PortfolioConfig {
@@ -33,10 +67,8 @@ function mergeWithDefaults(
   return {
     brand: { ...defaultConfig.brand, ...parsed.brand },
     admin: { ...defaultConfig.admin, ...parsed.admin },
-    profile: { ...defaultConfig.profile, ...parsed.profile },
-    stickers: Array.isArray(parsed.stickers)
-      ? parsed.stickers
-      : defaultConfig.stickers,
+    profile: sanitizeProfile(parsed.profile),
+    stickers: sanitizeStickers(parsed.stickers),
     skills: Array.isArray(parsed.skills) ? parsed.skills : defaultConfig.skills,
     experiences: Array.isArray(parsed.experiences)
       ? parsed.experiences

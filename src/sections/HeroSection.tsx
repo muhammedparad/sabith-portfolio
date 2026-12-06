@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { portfolioConfig as defaultConfig } from '../data/portfolio';
 import { usePortfolio } from '../data/portfolioContext';
 import { FloatingStickers } from '../components/FloatingStickers';
 import { HeroMarqueeCanvas } from '../components/HeroMarqueeCanvas';
@@ -82,6 +83,13 @@ export function HeroSection() {
           className="mdl-portrait"
           width={1122}
           height={1402}
+          decoding="async"
+          onError={(e) => {
+            const img = e.currentTarget;
+            if (img.src !== defaultConfig.profile.portraitUrl) {
+              img.src = defaultConfig.profile.portraitUrl;
+            }
+          }}
           draggable={false}
         />
       </div>

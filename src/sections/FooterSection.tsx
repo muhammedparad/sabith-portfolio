@@ -1,4 +1,5 @@
 import { useEffect, useState, type CSSProperties } from 'react';
+import { portfolioConfig as defaultConfig } from '../data/portfolio';
 import { usePortfolio } from '../data/portfolioContext';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { SocialIcon } from '../components/SocialIcons';
@@ -36,6 +37,13 @@ export function FooterSection({ onNavigate }: FooterSectionProps) {
             alt={profile.avatarAlt}
             className="mdl-ft-avatar mdl-reveal-pop"
             style={{ '--reveal-delay': '40ms' } as CSSProperties}
+            decoding="async"
+            onError={(e) => {
+              const img = e.currentTarget;
+              if (img.src !== defaultConfig.profile.avatarPose1Url) {
+                img.src = defaultConfig.profile.avatarPose1Url;
+              }
+            }}
             draggable={false}
           />
 
