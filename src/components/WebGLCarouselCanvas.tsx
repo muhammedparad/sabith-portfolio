@@ -529,7 +529,7 @@ export function WebGLCarouselCanvas({
     if (!s.isDragging) return;
     s.isDragging = false;
     const step = Math.round(s.dragOffset);
-    const wasClick = s.movedPx < 8 && step === 0;
+    const wasClick = s.movedPx < 14 && step === 0;
     s.dragOffset = 0;
 
     if (wasClick) {

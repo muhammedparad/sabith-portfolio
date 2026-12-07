@@ -39,11 +39,13 @@ export function CategoryPage({ category, onNavigate }: CategoryPageProps) {
   const [selectedWorkIndex, setSelectedWorkIndex] = useState<number | null>(
     null
   );
+  const [isFullscreenZoom, setIsFullscreenZoom] = useState(false);
 
   // Reset filter & popup when switching categories
   useEffect(() => {
     setActiveType('All');
     setSelectedWorkIndex(null);
+    setIsFullscreenZoom(false);
   }, [category.id]);
 
   const workTypes = useMemo(() => {
@@ -72,7 +74,11 @@ export function CategoryPage({ category, onNavigate }: CategoryPageProps) {
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        setSelectedWorkIndex(null);
+        if (isFullscreenZoom) {
+          setIsFullscreenZoom(false);
+        } else {
+          setSelectedWorkIndex(null);
+        }
       } else if (e.key === 'ArrowRight' && filteredWorks.length > 1) {
         setSelectedWorkIndex((prev) =>
           prev === null ? 0 : (prev + 1) % filteredWorks.length
@@ -91,7 +97,7 @@ export function CategoryPage({ category, onNavigate }: CategoryPageProps) {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [selectedWork, filteredWorks.length]);
+  }, [selectedWork, filteredWorks.length, isFullscreenZoom]);
 
   const currentIdx = categories.findIndex((c) => c.id === category.id);
   const prevCategory =
@@ -219,6 +225,24 @@ export function CategoryPage({ category, onNavigate }: CategoryPageProps) {
                         </div>
                       </div>
                     )}
+                    <span className="mdl-view-larger-pill" aria-hidden="true">
+                      <span>View larger</span>
+                      <svg
+                        width="14"
+                        height="14"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <polyline points="15 3 21 3 21 9" />
+                        <polyline points="9 21 3 21 3 15" />
+                        <line x1="21" y1="3" x2="14" y2="10" />
+                        <line x1="3" y1="21" x2="10" y2="14" />
+                      </svg>
+                    </span>
                   </div>
 
                   <div className="mdl-work-card-body">
@@ -303,7 +327,9 @@ export function CategoryPage({ category, onNavigate }: CategoryPageProps) {
             </div>
 
             <div
-              className="mdl-lightbox-visual"
+              className={`mdl-lightbox-visual ${
+                isFullscreenZoom ? 'is-zoomed' : ''
+              }`}
               style={{
                 backgroundColor: selectedWork.surfaceColor,
                 color: selectedWork.textColor,
@@ -341,6 +367,31 @@ export function CategoryPage({ category, onNavigate }: CategoryPageProps) {
                   </div>
                 </div>
               )}
+
+              <button
+                type="button"
+                className="mdl-view-larger-pill mdl-view-larger-btn"
+                onClick={() => setIsFullscreenZoom((prev) => !prev)}
+                aria-label={isFullscreenZoom ? 'Exit larger view' : 'View larger'}
+              >
+                <span>{isFullscreenZoom ? 'Close full view' : 'View larger'}</span>
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <polyline points="15 3 21 3 21 9" />
+                  <polyline points="9 21 3 21 3 15" />
+                  <line x1="21" y1="3" x2="14" y2="10" />
+                  <line x1="3" y1="21" x2="10" y2="14" />
+                </svg>
+              </button>
             </div>
 
             <div className="mdl-lightbox-info">

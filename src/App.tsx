@@ -1,4 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
+import { AboutFloatingButton } from './components/AboutFloatingButton';
 import { BackToTopButton } from './components/BackToTopButton';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { Preloader } from './components/Preloader';
@@ -102,6 +103,7 @@ export function App() {
         <Suspense fallback={<CategoryPageSkeleton />}>
           <CategoryPage category={activeCategory} onNavigate={navigate} />
         </Suspense>
+        <AboutFloatingButton onNavigate={navigate} />
         <BackToTopButton />
       </ErrorBoundary>
     );
@@ -120,6 +122,7 @@ export function App() {
       />
       <ExperienceSection />
       <FooterSection onNavigate={navigate} />
+      <AboutFloatingButton onNavigate={navigate} />
       <BackToTopButton />
     </ErrorBoundary>
   );
