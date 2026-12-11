@@ -113,15 +113,15 @@ export interface PortfolioConfig {
  */
 export const portfolioConfig: PortfolioConfig = {
   brand: {
-    name: 'Sabith',
-    initials: 'SB',
+    name: 'Muhammad Sabith',
+    initials: 'MS',
     copyrightYear: '2026',
     marqueeText: 'SABITH',
-    professionalTitle: 'Graphic Designer & Visual Identity Specialist',
+    professionalTitle: 'Graphic Designer | Advertising & Print Media Specialist',
     introduction:
-      'Crafting bold brand identities, editorial layouts, typography systems, and print-ready visual worlds.',
+      'Creative Graphic Designer with 2 years of experience in graphic design, advertising, print media, and commercial printing operations.',
     about:
-      'Independent graphic designer focused on brand identity, editorial print, custom typography, packaging, and art direction.',
+      'Skilled in Adobe Photoshop, Adobe Illustrator, CorelDRAW, Adobe PageMaker, CapCut, and Adobe Premiere Pro. Experienced in retail advertising at Lulu Hypermarket (Jeddah), Arabic & Malayalam typesetting (ISM), pre-press preparation, and print-ready artwork. Languages: Malayalam, English, Arabic.',
   },
   admin: {
     email: 'sabithk493@gmail.com',
@@ -129,10 +129,10 @@ export const portfolioConfig: PortfolioConfig = {
   },
   profile: {
     portraitUrl: sabithPortrait,
-    portraitAlt: 'Sabith portrait',
+    portraitAlt: 'Muhammad Sabith portrait',
     avatarPose1Url: sabithAvatar,
     avatarPose2Url: sabithAvatar,
-    avatarAlt: 'Sabith illustrated avatar',
+    avatarAlt: 'Muhammad Sabith illustrated avatar',
   },
   stickers: [
     { id: 'smiley', src: sticker1, alt: 'Brand stamp smiley sticker' },
@@ -146,53 +146,53 @@ export const portfolioConfig: PortfolioConfig = {
     { id: 'spark', src: sticker5, alt: 'Print seal starburst sticker' },
   ],
   skills: [
-    'Brand Identity',
-    'Editorial & Print Design',
-    'Typography & Lettering',
-    'Packaging Design',
-    'Poster & Art Direction',
-    'Illustration & Vector Art',
+    'Graphic & Advertising Design',
+    'Print Media & Pre-Press',
+    'Adobe Photoshop & Illustrator',
+    'CorelDRAW & Adobe PageMaker',
+    'Premiere Pro & CapCut',
+    'Arabic & Malayalam Typesetting',
+    'Branding & Packaging',
+    'Retail Marketing Collaterals',
   ],
   experiences: [
     {
-      id: 'exp-1',
-      period: '2024 — PRESENT',
-      role: 'Senior Graphic Designer',
-      company: 'Petti Studio',
-      location: 'Kochi · Remote',
+      id: 'exp-lulu',
+      period: 'JEDDAH · SAUDI ARABIA',
+      role: 'Graphic Designer',
+      company: 'Lulu Hypermarket',
+      location: 'Jeddah, Saudi Arabia',
       summary:
-        'Leading visual identity systems, packaging architecture, and print-ready campaign art direction for independent food, lifestyle, and cultural brands.',
-      highlights: ['Brand Identity', 'Packaging', 'Art Direction'],
+        'Created graphic designs, promotional layouts, marketing collaterals, and print-ready visual materials for retail advertising and campaigns while maintaining visual consistency and brand presentation standards.',
+      highlights: [
+        'Retail Advertising',
+        'Promotional Layouts',
+        'Print-Ready Artwork',
+      ],
     },
     {
-      id: 'exp-2',
-      period: '2022 — 2024',
-      role: 'Brand & Print Designer',
-      company: 'Forma Collective',
-      location: 'Bengaluru',
+      id: 'exp-print-india',
+      period: 'INDIA · 2 YRS EXP',
+      role: 'Graphic Designer',
+      company: 'Printing & Advertising Industry',
+      location: 'India',
       summary:
-        'Designed multi-page editorial monographs, exhibition brochures, custom poster series, and modular typographic systems.',
-      highlights: ['Editorial Print', 'Posters', 'Brochures'],
+        'Designed brochures, flyers, posters, banners, visiting cards, and promotional materials from initial concept to final production using Photoshop, Illustrator, CorelDRAW, and PageMaker. Coordinated with printing teams for accurate typography, colors, and pre-press production.',
+      highlights: [
+        'Brochures & Flyers',
+        'Posters & Banners',
+        'Pre-Press & Printing',
+      ],
     },
     {
-      id: 'exp-3',
-      period: '2020 — 2022',
-      role: 'Junior Visual Designer',
-      company: 'Koma Creative Lab',
-      location: 'Kochi',
+      id: 'exp-diploma',
+      period: '2020 — 2021',
+      role: 'Diploma in Graphic Design',
+      company: 'Graphic Design & Print Training',
+      location: 'Kerala, India',
       summary:
-        'Crafted promotional flyers, social campaign visuals, custom logotypes, and die-cut packaging sleeves for regional retail launches.',
-      highlights: ['Flyers', 'Logo Design', 'Illustration'],
-    },
-    {
-      id: 'exp-4',
-      period: '2019 — 2020',
-      role: 'Graphic Design Intern',
-      company: 'Press & Ink Studio',
-      location: 'Calicut',
-      summary:
-        'Assisted with screenprint color separation, risograph zine layouts, and pre-press production checks.',
-      highlights: ['Pre-Press', 'Screenprint', 'Typography'],
+        'Completed formal Diploma in Graphic Design covering commercial print media, visual communication, layout systems, and typography.',
+      highlights: ['Diploma in Graphic Design', 'Typography', 'Layout Design'],
     },
   ],
   categories: [
@@ -507,14 +507,15 @@ export const portfolioConfig: PortfolioConfig = {
     },
   ],
   contact: {
-    email: 'hello@sabith.studio',
-    location: 'Kochi · Remote',
-    availability: 'Available for freelance and remote projects.',
+    email: 'sabithk493@gmail.com',
+    location: 'Saudi Arabia · +966 57 614 2738',
+    availability:
+      'Available immediately for Graphic Designer roles across Saudi Arabia, UAE & GCC.',
     socialLinks: [
       {
         id: 'email',
         label: 'Send me an email',
-        href: 'mailto:hello@sabith.studio',
+        href: 'mailto:sabithk493@gmail.com',
         external: false,
       },
       {
