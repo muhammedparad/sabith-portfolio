@@ -2279,6 +2279,122 @@ body {
   color: var(--color-cream);
   display: flex;
   flex-direction: column;
+  animation: mdl-about-enter 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes mdl-about-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.mdl-about-stagger {
+  opacity: 0;
+  animation: mdl-about-rise 0.72s cubic-bezier(0.22, 1, 0.36, 1)
+    var(--stagger, 0ms) forwards;
+}
+
+.mdl-about-stagger-title {
+  opacity: 0;
+  animation: mdl-about-title-in 0.8s cubic-bezier(0.22, 1, 0.36, 1)
+    var(--stagger, 0ms) forwards;
+}
+
+.mdl-about-stagger-card {
+  opacity: 0;
+  animation: mdl-about-card-in 0.85s cubic-bezier(0.22, 1, 0.36, 1)
+    var(--stagger, 0ms) forwards;
+}
+
+@keyframes mdl-about-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes mdl-about-title-in {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+}
+
+@keyframes mdl-about-card-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translate3d(0, 22px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.mdl-about-badge-avatar {
+  animation: mdl-avatar-float 3.6s ease-in-out infinite;
+}
+
+@keyframes mdl-avatar-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-3deg);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0) rotate(4deg);
+  }
+}
+
+.mdl-about-skill-chip {
+  opacity: 0;
+  transform: translate3d(0, 12px, 0) scale(0.94);
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1) var(--chip-delay, 0ms),
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) var(--chip-delay, 0ms),
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.mdl-reveal-group.is-revealed .mdl-about-skill-chip {
+  opacity: 1;
+  transform: none;
+}
+
+.mdl-about-exp-card,
+.mdl-about-edu-card,
+.mdl-about-panel {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) {
+  .mdl-about-skill-chip:hover {
+    transform: translateY(-2px);
+    border-color: var(--color-orange);
+    color: var(--color-orange);
+  }
+
+  .mdl-about-exp-card:hover,
+  .mdl-about-edu-card:hover,
+  .mdl-about-panel:hover {
+    transform: translateY(-4px);
+    border-color: rgba(217, 242, 77, 0.45);
+  }
 }
 
 .mdl-about-topbar {

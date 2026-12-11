@@ -120,13 +120,34 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
         <section className="mdl-about-hero">
           <div className="mdl-about-hero-inner">
             <div className="mdl-about-hero-copy">
-              <span className="mdl-gallery-meta">
+              <span
+                className="mdl-gallery-meta mdl-about-stagger"
+                style={{ '--stagger': '40ms' } as CSSProperties}
+              >
                 ABOUT ME · {contact.location}
               </span>
-              <h1 className="mdl-about-page-title">{brand.name}</h1>
-              <p className="mdl-about-page-role">{brand.professionalTitle}</p>
-              <p className="mdl-about-page-summary">{brand.introduction}</p>
-              <p className="mdl-about-page-bio">
+              <h1
+                className="mdl-about-page-title mdl-about-stagger-title"
+                style={{ '--stagger': '90ms' } as CSSProperties}
+              >
+                {brand.name}
+              </h1>
+              <p
+                className="mdl-about-page-role mdl-about-stagger"
+                style={{ '--stagger': '160ms' } as CSSProperties}
+              >
+                {brand.professionalTitle}
+              </p>
+              <p
+                className="mdl-about-page-summary mdl-about-stagger"
+                style={{ '--stagger': '220ms' } as CSSProperties}
+              >
+                {brand.introduction}
+              </p>
+              <p
+                className="mdl-about-page-bio mdl-about-stagger"
+                style={{ '--stagger': '280ms' } as CSSProperties}
+              >
                 Experienced in creating promotional materials, marketing
                 collaterals, branding designs, and print-ready artwork for
                 business and retail requirements. Exposed to the Saudi Arabian
@@ -135,7 +156,10 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                 countries.
               </p>
 
-              <div className="mdl-about-hero-actions">
+              <div
+                className="mdl-about-hero-actions mdl-about-stagger"
+                style={{ '--stagger': '340ms' } as CSSProperties}
+              >
                 <a
                   href={`mailto:${contact.email}`}
                   className="mdl-admin-btn-primary"
@@ -158,7 +182,10 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
               </div>
             </div>
 
-            <div className="mdl-about-hero-media">
+            <div
+              className="mdl-about-hero-media mdl-about-stagger-card"
+              style={{ '--stagger': '180ms' } as CSSProperties}
+            >
               <div className="mdl-about-portrait-card">
                 <img
                   src={profile.portraitUrl}
@@ -203,8 +230,12 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                 <span className="mdl-gallery-meta">DISCIPLINES</span>
                 <h2 className="mdl-about-h2">Core Skills</h2>
                 <div className="mdl-about-pill-grid">
-                  {CORE_SKILLS_CV.map((skill) => (
-                    <span key={skill} className="mdl-work-card-tag">
+                  {CORE_SKILLS_CV.map((skill, idx) => (
+                    <span
+                      key={skill}
+                      className="mdl-work-card-tag mdl-about-skill-chip"
+                      style={{ '--chip-delay': `${idx * 22}ms` } as CSSProperties}
+                    >
                       {skill}
                     </span>
                   ))}
@@ -215,8 +246,12 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                 <span className="mdl-gallery-meta">SOFTWARE &amp; TOOLS</span>
                 <h2 className="mdl-about-h2">Technical Stack</h2>
                 <div className="mdl-about-pill-grid">
-                  {TECHNICAL_TOOLS_CV.map((tool) => (
-                    <span key={tool} className="mdl-work-card-tag is-type">
+                  {TECHNICAL_TOOLS_CV.map((tool, idx) => (
+                    <span
+                      key={tool}
+                      className="mdl-work-card-tag is-type mdl-about-skill-chip"
+                      style={{ '--chip-delay': `${idx * 35}ms` } as CSSProperties}
+                    >
                       {tool}
                     </span>
                   ))}
