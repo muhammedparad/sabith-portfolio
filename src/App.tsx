@@ -18,6 +18,9 @@ const AdminPage = lazy(() =>
 const CategoryPage = lazy(() =>
   import('./pages/CategoryPage').then((m) => ({ default: m.CategoryPage }))
 );
+const AboutPage = lazy(() =>
+  import('./pages/AboutPage').then((m) => ({ default: m.AboutPage }))
+);
 
 function getCategorySlugFromPath(pathname: string): string | null {
   const match = pathname.match(/^\/work\/([^/]+)\/?$/);
@@ -56,16 +59,19 @@ export function App() {
   const cleanPath = pathname.replace(/\/+$/, '') || '/';
   const isHome = cleanPath === '/';
   const isAdmin = cleanPath === '/admin';
+  const isAbout = cleanPath === '/about';
   const workSlug = getCategorySlugFromPath(pathname);
   const activeCategory = workSlug
     ? (config.categories.find((c) => c.id === workSlug) ?? null)
     : null;
-  const isNotFound = !isHome && !isAdmin && !activeCategory;
+  const isNotFound = !isHome && !isAdmin && !isAbout && !activeCategory;
 
   useEffect(() => {
     document.documentElement.lang = 'en';
     if (isAdmin) {
       document.title = `Admin — ${config.brand.name}`;
+    } else if (isAbout) {
+      document.title = `About — ${config.brand.name}`;
     } else if (activeCategory) {
       document.title = `${activeCategory.name} — ${config.brand.name}`;
     } else if (isNotFound) {
@@ -73,7 +79,7 @@ export function App() {
     } else {
       document.title = `${config.brand.name} — Portfolio`;
     }
-  }, [activeCategory, isAdmin, isNotFound, config.brand.name]);
+  }, [activeCategory, isAdmin, isAbout, isNotFound, config.brand.name]);
 
   if (isAdmin) {
     return (
@@ -86,6 +92,19 @@ export function App() {
   }
 
   const brandLabel = `${config.brand.initials} ©${config.brand.copyrightYear}`;
+
+  if (isAbout) {
+    return (
+      <ErrorBoundary>
+        <ScrollProgressBar />
+        <Preloader label={brandLabel} stickers={config.stickers} />
+        <Suspense fallback={<CategoryPageSkeleton />}>
+          <AboutPage onNavigate={navigate} />
+        </Suspense>
+        <BackToTopButton />
+      </ErrorBoundary>
+    );
+  }
 
   if (isNotFound) {
     return (
