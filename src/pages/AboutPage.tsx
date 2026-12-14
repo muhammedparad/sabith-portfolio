@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react';
+import sabithAboutPhoto from '../assets/sabith-about.jpg';
 import { portfolioConfig as defaultConfig } from '../data/portfolio';
 import { usePortfolio } from '../data/portfolioContext';
 import { useScrollReveal } from '../hooks/useScrollReveal';
@@ -187,17 +188,13 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
               style={{ '--stagger': '180ms' } as CSSProperties}
             >
               <div className="mdl-about-portrait-card">
-                <img
-                  src={profile.portraitUrl}
-                  alt={profile.portraitAlt}
-                  className="mdl-about-portrait-img"
-                  onError={(e) => {
-                    const img = e.currentTarget;
-                    if (img.src !== defaultConfig.profile.portraitUrl) {
-                      img.src = defaultConfig.profile.portraitUrl;
-                    }
-                  }}
-                />
+                <div className="mdl-about-photo-frame">
+                  <img
+                    src={sabithAboutPhoto}
+                    alt={profile.portraitAlt}
+                    className="mdl-about-portrait-img"
+                  />
+                </div>
                 <img
                   src={profile.avatarPose1Url}
                   alt={profile.avatarAlt}
